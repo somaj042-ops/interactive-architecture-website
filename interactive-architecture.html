@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم الهندسة المعمارية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .intro h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-img {
+            height: 200px;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .feature-content {
+            padding: 1.5rem;
+        }
+        
+        .feature-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .tools-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+        }
+        
+        .tools-section h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+        
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        
+        .tool {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 120px;
+        }
+        
+        .tool-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .tool:hover .tool-icon {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .interactive-section {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .interactive-section h2 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .design-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        .design-canvas {
+            width: 100%;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .building {
+            position: absolute;
+            bottom: 0;
+            width: 100px;
+            background: var(--light);
+            transition: all 0.5s ease;
+        }
+        
+        .building-1 {
+            left: 20%;
+            height: 150px;
+            background: linear-gradient(to top, #e74c3c, #c0392b);
+        }
+        
+        .building-2 {
+            left: 40%;
+            height: 200px;
+            background: linear-gradient(to top, #3498db, #2980b9);
+        }
+        
+        .building-3 {
+            left: 60%;
+            height: 120px;
+            background: linear-gradient(to top, #2ecc71, #27ae60);
+        }
+        
+        .window {
+            position: absolute;
+            width: 15px;
+            height: 20px;
+            background: #f1c40f;
+            border-radius: 2px;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .design-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>عالم الهندسة المعمارية</h1>
+            <p class="subtitle">استكشف جمال التصميم والإبداع في البناء</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="intro">
+            <h2>مرحباً بك في عالم الهندسة المعمارية</h2>
+            <p>الهندسة المعمارية هي فن وعلم تصميم وتخطيط المباني والمنشآت. تجمع بين الإبداع الجمالي والوظائف العملية لخلق مساحات تلبي احتياجات الإنسان.</p>
+        </section>
+        
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-img">
+                    <i class="fas fa-drafting-compass"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>التصميم الإبداعي</h3>
+                    <p>استكشف أحدث الاتجاهات في التصميم المعماري وكيفية دمج الجمال مع الوظيفة.</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-img">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>النمذجة ثلاثية الأبعاد</h3>
+                    <p>تعرف على كيفية تحويل الأفكار إلى نماذج رقمية ثلاثية الأبعاد باستخدام أحدث التقنيات.</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-img">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>العمارة المستدامة</h3>
+                    <p>اكتشف كيفية تصميم مباني صديقة للبيئة وتقلل من استهلاك الطاقة.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="tools-section">
+            <h2>أدوات المهندس المعماري</h2>
+            <div class="tools">
+                <div class="tool">
+                    <div class="tool-icon">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <span>الرسم التقني</span>
+                </div>
+                
+                <div class="tool">
+                    <div class="tool-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <span>النمذجة 3D</span>
+                </div>
+                
+                <div class="tool">
+                    <div class="tool-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <span>الواقع الافتراضي</span>
+                </div>
+                
+                <div class="tool">
+                    <div class="tool-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <span>القياسات</span>
+                </div>
+                
+                <div class="tool">
+                    <div class="tool-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <span>الإضاءة</span>
+                </div>
+            </div>
+        </section>
+        
+        <section class="interactive-section">
+            <h2>تجربة التصميم التفاعلية</h2>
+            <p>جرب تغيير شكل المباني باستخدام الأدوات أدناه</p>
+            
+            <div class="design-controls">
+                <button class="control-btn" onclick="changeHeight(1)">تغيير ارتفاع المبنى 1</button>
+                <button class="control-btn" onclick="changeHeight(2)">تغيير ارتفاع المبنى 2</button>
+                <button class="control-btn" onclick="changeHeight(3)">تغيير ارتفاع المبنى 3</button>
+                <button class="control-btn" onclick="changeColor()">تغيير ألوان المباني</button>
+                <button class="control-btn" onclick="addWindows()">إضافة نوافذ</button>
+            </div>
+            
+            <div class="design-canvas" id="canvas">
+                <div class="building building-1" id="building1"></div>
+                <div class="building building-2" id="building2"></div>
+                <div class="building building-3" id="building3"></div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>تم تصميم هذا الموقع لعشاق الهندسة المعمارية &copy; 2023</p>
+    </footer>
+
+    <script>
+        // دالة لتغيير ارتفاع المباني
+        function changeHeight(buildingNum) {
+            const building = document.getElementById(`building${buildingNum}`);
+            const randomHeight = Math.floor(Math.random() * 150) + 100;
+            building.style.height = `${randomHeight}px`;
+        }
+        
+        // دالة لتغيير ألوان المباني
+        function changeColor() {
+            const colors = [
+                'linear-gradient(to top, #e74c3c, #c0392b)',
+                'linear-gradient(to top, #3498db, #2980b9)',
+                'linear-gradient(to top, #2ecc71, #27ae60)',
+                'linear-gradient(to top, #9b59b6, #8e44ad)',
+                'linear-gradient(to top, #f39c12, #e67e22)'
+            ];
+            
+            const buildings = document.querySelectorAll('.building');
+            buildings.forEach(building => {
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                building.style.background = randomColor;
+            });
+        }
+        
+        // دالة لإضافة نوافذ عشوائية للمباني
+        function addWindows() {
+            // إزالة النوافذ الحالية أولاً
+            const existingWindows = document.querySelectorAll('.window');
+            existingWindows.forEach(window => window.remove());
+            
+            const buildings = document.querySelectorAll('.building');
+            buildings.forEach(building => {
+                const buildingHeight = building.offsetHeight;
+                const buildingWidth = building.offsetWidth;
+                const numWindows = Math.floor(Math.random() * 10) + 5;
+                
+                for (let i = 0; i < numWindows; i++) {
+                    const window = document.createElement('div');
+                    window.classList.add('window');
+                    
+                    // وضع النوافذ بشكل عشوائي على المبنى
+                    const leftPos = Math.floor(Math.random() * (buildingWidth - 20)) + 5;
+                    const topPos = Math.floor(Math.random() * (buildingHeight - 30)) + 10;
+                    
+                    window.style.left = `${leftPos}px`;
+                    window.style.top = `${topPos}px`;
+                    
+                    building.appendChild(window);
+                }
+            });
+        }
+        
+        // إضافة بعض النوافذ عند تحميل الصفحة
+        window.onload = function() {
+            addWindows();
+        };
+    </script>
+</body>
+  </html>
